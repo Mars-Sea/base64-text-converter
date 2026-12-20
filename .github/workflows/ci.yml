@@ -1,30 +1,50 @@
-name: CI Check
+name: CI
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [main, master]
   pull_request:
-    branches: [ main, master ]
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build-and-test:
+    name: Lint, Test & Build
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: '24'
           cache: 'npm'
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Run linter
+      - name: Run ESLint
         run: npm run lint
 
-      - name: Run build
+      - name: Run unit tests
+        run: npm test
+
+      - name: Typecheck & build
         run: npm run build
+
+      - name: Verify zero external runtime requests in dist/index.html
+        run: |
+          if grep -iE '<(script|link)[^>]*(src|href)=["'\'']https?://' dist/index.html; then
+            echo "::error::External runtime script or stylesheet detected in dist/index.html! This project must remain 100% local."
+            exit 1
+          fi
+          echo "Verified: dist/index.html contains zero external runtime requests."
