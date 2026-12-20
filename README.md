@@ -1,35 +1,39 @@
 # Base64 Text Converter
 
+A lightweight, 100% client-side terminal-styled Base64 encoder & decoder. Zero external runtime scripts, zero external font requests — your data never leaves the browser.
+
+## Features
+
+- **Bidirectional live & manual conversion** for UTF-8 text (full CJK & Emoji support)
+- **RFC 4648 URL-Safe (`-` / `_`)** and **No-Padding** toggles for JWT and URL tokens
+- **File drag-and-drop & picker encoding** (up to 10 MB) for both text and binary files
+- **Strict UTF-8 binary detection**: valid binary Base64 / Data URLs are safely detected and can be downloaded directly as files
+- **Multi-language UI**: Chinese (`zh`), English (`en`), Japanese (`ja`), Korean (`ko`)
+- **Paper / Phosphor terminal themes** with zero-FOUC startup persistence
+- **Keyboard shortcuts**: `⌘/Ctrl+Enter` convert, `⌘/Ctrl+Shift+K` clear all
+
 ## Tech Stack
-- React 18.2.0 + TypeScript 5.7.2 + Vite 6.3.1
-- Tailwind CSS 3.4.1 + shadcn/ui
-- React Router 6.22.1
+
+- **React 19** + **TypeScript 6** (`strict: true`) + **Vite 8**
+- **Tailwind CSS v4** (`@tailwindcss/vite`)
+- **Zustand 5** + **Lucide React**
+- **Vitest 5** + **ESLint 9**
 
 ## Quick Start
 
-1. Install dependencies (recommended: bun):
 ```bash
-# Using bun (recommended - faster)
-bun install
-
-# Or using npm
+# Install dependencies (Node.js 22+ / 24 LTS recommended)
 npm install
-```
 
-2. Start development server:
-```bash
-bun dev
-# or npm run dev
-```
+# Start development server (http://localhost:5173)
+npm run dev
 
-3. Build for production:
-```bash
-bun run build
-# or npm run build
-```
+# Run unit tests
+npm test
 
-## Development
-- Local server: http://localhost:5173
-- Built with modern React patterns and TypeScript
-- Responsive design with Tailwind CSS
-- Pre-configured shadcn/ui components
+# Run linter
+npm run lint
+
+# Build for production
+npm run build
+```

@@ -9,38 +9,37 @@ interface ThemeState {
   setTheme: (theme: Theme) => void
 }
 
+function applyThemeToDocument(theme: Theme) {
+  if (typeof document === 'undefined') return
+  const root = document.documentElement
+  root.classList.toggle('dark', theme === 'dark')
+  const meta = document.querySelector('meta[name="theme-color"]')
+  if (meta) {
+    meta.setAttribute('content', theme === 'dark' ? '#080d09' : '#f1f4ee')
+  }
+}
+
 export const useThemeStore = create<ThemeState>()(
   persist(
     (set) => ({
       theme: 'dark',
       toggleTheme: () =>
         set((state) => {
-          const nextTheme = state.theme === 'light' ? 'dark' : 'light'
-          updateThemeClass(nextTheme)
+          const nextTheme: Theme = state.theme === 'light' ? 'dark' : 'light'
+          applyThemeToDocument(nextTheme)
           return { theme: nextTheme }
         }),
       setTheme: (theme: Theme) => {
-        updateThemeClass(theme)
+        applyThemeToDocument(theme)
         set({ theme })
       },
     }),
     {
       name: 'base64-converter-theme',
+      partialize: (state) => ({ theme: state.theme }),
       onRehydrateStorage: () => (state) => {
-        if (state) {
-          updateThemeClass(state.theme)
-        }
+        applyThemeToDocument(state?.theme ?? 'dark')
       },
     }
   )
 )
-
-function updateThemeClass(theme: Theme) {
-  if (typeof window === 'undefined') return
-  const root = window.document.documentElement
-  if (theme === 'dark') {
-    root.classList.add('dark')
-  } else {
-    root.classList.remove('dark')
-  }
-}

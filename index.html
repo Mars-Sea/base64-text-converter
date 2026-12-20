@@ -1,24 +1,51 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh" class="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Base64 转换工具 - 安全的本地文本与Base64相互转换工具" />
-    <meta name="theme-color" content="#22c55e" />
+    <meta
+      name="description"
+      content="Base64 转换工具 - 100% 本地执行的文本与文件 Base64 编解码工具，支持 URL-Safe 与无填充模式"
+    />
+    <meta name="theme-color" content="#080d09" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Base64转换" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
-    <title>Base64 转换工具 - 文本编码解码</title>
+    <title>Base64 转换工具 · Terminal Base64</title>
+    <script>
+      ;(function () {
+        try {
+          var rawTheme = localStorage.getItem('base64-converter-theme')
+          var theme = 'dark'
+          if (rawTheme) {
+            var parsed = JSON.parse(rawTheme)
+            if (parsed && parsed.state && (parsed.state.theme === 'light' || parsed.state.theme === 'dark')) {
+              theme = parsed.state.theme
+            }
+          }
+          var root = document.documentElement
+          root.classList.toggle('dark', theme === 'dark')
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#080d09' : '#f1f4ee')
+
+          var rawI18n = localStorage.getItem('base64-converter-i18n')
+          if (rawI18n) {
+            var parsedI18n = JSON.parse(rawI18n)
+            var lang = parsedI18n && parsedI18n.state && parsedI18n.state.currentLanguage
+            if (lang === 'zh' || lang === 'en' || lang === 'ja' || lang === 'ko') {
+              root.lang = lang
+            }
+          }
+        } catch {
+          // Ignore storage access errors (e.g., private mode restrictions)
+        }
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
-    <!-- IMPORTANT: Never remove the following script reference, otherwise advanced features like element editing will not work -->
-    <script src="https://static.devv.ai/devv-app.js" type="module"></script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

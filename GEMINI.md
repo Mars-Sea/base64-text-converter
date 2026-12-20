@@ -1,64 +1,44 @@
 ## Project Overview
 
-This is a client-side Base64 text converter built with React, TypeScript, and Vite. It allows users to encode and decode text to and from Base64. The application is designed to be secure, with all processing done locally in the browser. It also features internationalization with support for English, Chinese, Japanese, and Korean.
+This is a lightweight, 100% client-side terminal-styled Base64 encoder and decoder built with React 19, TypeScript 6, and Vite 8. All encoding, decoding, and file processing happen locally in the browser with zero external scripts or network requests. It supports English, Chinese, Japanese, and Korean, light/dark terminal themes, RFC 4648 URL-safe and no-padding modes, and binary file upload/download.
 
 **Key Technologies:**
 
-*   **Frontend:** React 18.2.0, TypeScript 5.7.2, Vite 6.3.1
-*   **UI:** Tailwind CSS 3.4.1, shadcn/ui
-*   **Routing:** React Router 6.22.1
-*   **State Management:** Zustand 5.0.6
+*   **Frontend:** React 19, TypeScript 6 (`strict: true`), Vite 8
+*   **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`, CSS-first theme tokens in `src/index.css`)
+*   **State Management:** Zustand 5 (`src/store/i18n-store.ts`, `src/store/theme-store.ts`, `src/store/toast-store.ts`)
+*   **Testing:** Vitest 5 (`src/lib/base64.test.ts`)
 
 ## Building and Running
 
 ### Prerequisites
 
-*   Node.js (v18 or higher recommended)
-*   npm, bun, or another package manager
+*   Node.js v22+ (v24 LTS recommended)
+*   npm
 
-### Installation
+### Commands
 
 ```bash
-# Using bun (recommended)
-bun install
-
-# Using npm
+# Install dependencies
 npm install
-```
 
-### Development
-
-To start the development server, run:
-
-```bash
-# Using bun
-bun dev
-
-# Using npm
+# Start development server (http://localhost:5173)
 npm run dev
-```
 
-The application will be available at `http://localhost:5173`.
+# Run unit tests
+npm test
 
-### Building for Production
+# Lint codebase
+npm run lint
 
-To build the application for production, run:
-
-```bash
-# Using bun
-bun run build
-
-# Using npm
+# Typecheck and build for production (outputs to dist/)
 npm run build
 ```
 
-The production-ready files will be located in the `dist` directory.
-
 ## Development Conventions
 
-*   **Component-Based Architecture:** The application follows a component-based architecture, with reusable UI components located in `src/components`.
-*   **Styling:** Styling is done using Tailwind CSS and shadcn/ui. Custom styles are in `src/index.css`.
-*   **State Management:** Global state, such as the i18n translations, is managed with Zustand. Component-level state is managed with React hooks.
-*   **Routing:** The application uses React Router for routing. The routes are defined in `src/App.tsx`.
-*   **Linting:** The project uses ESLint for code quality. The configuration is in `eslint.config.js`.
-*   **TypeScript:** The project is written in TypeScript. The main configuration is in `tsconfig.json`.
+*   **Core Engine (`src/lib/base64.ts`):** Pure TypeScript Base64 utilities with strict validation (`Base64Error`), URL-safe/no-padding options, Data URL prefix parsing, and strict UTF-8 binary detection. All logic changes must include unit tests in `src/lib/base64.test.ts`.
+*   **Zero External Runtime Requests:** Never add third-party runtime scripts or remote font CDNs to `index.html`.
+*   **UI Components (`src/components/`):** Minimal, zero-bloat terminal components (`CmdButton`, `TerminalPanel`, `LanguageSelector`, `TerminalToaster`).
+*   **Styling:** Tailwind CSS v4 tokens and theme variables live in `src/index.css`. Initial theme/language hydration happens synchronously in `index.html` to prevent FOUC.
+*   **Strict TypeScript & Lint:** `tsconfig.app.json` runs with `strict: true` and `eslint.config.js` runs with full `react-hooks` recommended rules.
